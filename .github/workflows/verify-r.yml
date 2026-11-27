@@ -1,0 +1,33 @@
+name: Verify R statistical analyses
+on:
+  push:
+    paths:
+      - analysis.R
+      - .github/workflows/verify-r.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+      - name: Run all 23 topics
+        shell: bash
+        run: |
+          set -o pipefail
+          Rscript analysis.R 2>&1 | tee R-results.txt
+          test "$(grep -c '^Topic [0-9]' R-results.txt)" -eq 23
+          test -s plots/R_figures.pdf
+          test -s data/r_report_summary.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R-verification-results
+          path: |
+            R-results.txt
+            plots/R_figures.pdf
+            data/r_report_summary.csv

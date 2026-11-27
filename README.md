@@ -19,7 +19,7 @@ All 23 assignment topics are included. The examples use explicitly synthetic tea
 - Other small examples are defined inline to keep the scripts transparent.
 
 ## Verification and presentation
-Python examples executed during generation; see saved notebook outputs. R was not available for execution, so run and check the R script before presentation. Do not interpret the synthetic findings as evidence about real populations. Add group members and registration numbers yourself. Create a GitHub repository, upload the contents and share its actual URL; no repository has been published by this package.
+Python examples executed during generation; see saved notebook outputs. R was not available for execution, so run and check the R script before presentation. Do not interpret the synthetic findings as evidence about real populations. Add group members and registration numbers yourself. The project is published at https://github.com/Bulldozzer-dev/Groupwork. The executed notebook and the plots/ folder contain the statistical figures.
 
 ## Further reading
 - OpenStax, Introductory Statistics: https://openstax.org/details/books/introductory-statistics-2e
